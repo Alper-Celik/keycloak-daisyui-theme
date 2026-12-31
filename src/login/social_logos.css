@@ -1,0 +1,56 @@
+@import "tailwindcss";
+@plugin "@iconify/tailwind4" {
+  prefixes: fa-brands, logos, bi;
+}
+
+.fa-bitbucket {
+  @apply iconify fa-brands--bitbucket;
+}
+
+.fa-cloud {
+  @apply iconify logos--openshift;
+}
+
+.fa-facebook {
+  @apply iconify bi--facebook;
+}
+
+.fa-github {
+  @apply iconify bi--github;
+}
+
+.fa-gitlab {
+  @apply iconify bi--gitlab;
+}
+
+.fa-google {
+  @apply iconify bi--google;
+}
+
+.fa-instagram {
+  @apply iconify bi--instagram;
+}
+
+.fa-linkedin {
+  @apply iconify bi--linkedin;
+}
+
+.fa-paypal {
+  @apply iconify bi--paypal;
+}
+
+.fa-stack-overflow {
+  @apply iconify bi--stack-overflow;
+}
+
+.fa-twitter {
+  @apply iconify bi--twitter;
+}
+
+.fa-windows {
+  @apply iconify bi--windows;
+}
+
+.pf-icon-openshift {
+  @apply iconify logos--openshift;
+}

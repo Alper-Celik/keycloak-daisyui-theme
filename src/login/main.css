@@ -1,0 +1,167 @@
+@import "tailwindcss";
+@plugin "daisyui" {
+  prefix: "d-";
+  themes:
+    light --default,
+    dark --prefersdark;
+}
+
+div:has(.kcFormCardClass) {
+  @apply w-min;
+}
+
+.kcBodyClass {
+  @apply flex! justify-center content-center h-dvh p-0!;
+  background: url("../img/keycloak-bg.png") no-repeat center center fixed;
+  background-size: cover;
+}
+.kcLoginClass {
+  @apply h-dvh! w-dvw! not-md:flex not-md:flex-col grid grid-rows-3;
+}
+
+#kc-header {
+  @apply md:d-card bg-base-300 not-md:w-dvw border-primary not-md:border-b-3 shadow-lg;
+  @apply self-start justify-self-center not-lg:justify-self-start not-lg:self-start md:mt-[5svh];
+
+  #kc-header-wrapper {
+    @apply d-card-body;
+
+    span {
+      @apply text-xl text-center;
+    }
+  }
+}
+
+#kc-content {
+  @apply not-md:grow not-md:mr-5 not-md:ml-5;
+}
+
+.kcFormCardClass {
+  @apply d-card  d-card-xl  d-card-border shadow-md flex bg-base-200;
+  @apply row-start-2 self-center justify-self-center;
+  @apply md:w-xl md:h-max not-md:grow w-dvw not-md:rounded-none;
+
+  .kcFormHeaderClass {
+    @apply d-card-title grid! grid-cols-5 min-h-25 col-end-8;
+
+    #kc-page-title {
+      @apply text-2xl col-start-2 col-span-3 row-start-1 flex justify-center text-center;
+    }
+
+    #kc-locale {
+      @apply col-start-5 row-start-1  justify-self-end self-start md:m-3;
+      button {
+        @apply p-2 d-btn d-btn-soft;
+      }
+      #kc-locale-dropdown {
+        @apply d-dropdown d-dropdown-end;
+      }
+      ul {
+        @apply d-menu d-rounded-box bg-base-300 h-[50svh] flex-nowrap overflow-scroll;
+      }
+    }
+  }
+}
+/* language dropdown */
+
+/*forms*/
+
+#kc-form-login {
+  @apply flex flex-col gap-5 mt-6 items-center;
+
+  .kcFormGroupClass {
+    @apply grid grid-rows-1 w-full md:w-8/12;
+    .kcInputClass {
+      @apply d-input d-input-md self-center w-full;
+    }
+
+    .kcLabelClass {
+      @apply d-floating-label;
+    }
+
+    .kcLabelClass span {
+      @apply text-lg;
+    }
+  }
+  .kcFormSettingClass {
+    @apply flex justify-between;
+
+    .kcFormOptionsWrapperClass {
+      @apply d-link d-link-hover d-link-secondary;
+    }
+
+    .checkbox {
+      label {
+        @apply d-label;
+      }
+
+      input {
+        @apply d-checkbox d-checkbox-primary d-checkbox-sm;
+      }
+    }
+  }
+}
+
+#authenticateWebAuthnButton {
+  @apply d-btn d-btn-secondary md:w-8/12 not-md:w-full self-center;
+}
+
+.kcButtonClass {
+  @apply d-btn mb-3;
+}
+
+.kcButtonPrimaryClass {
+  @apply d-btn d-btn-primary;
+}
+
+#kc-content-wrapper {
+  @apply flex flex-col h-full;
+  #kc-info {
+    @apply grow flex justify-center;
+    #kc-info-wrapper {
+      @apply bg-base-300 d-card md:rounded-t-none self-center;
+      @apply h-full  md:w-full not-md:h-max;
+      @apply p-3 not-md:mt-[svh];
+      #kc-registration {
+        @apply flex justify-center;
+
+        & > span {
+          & > span {
+            @apply d-label;
+          }
+          a {
+            @apply d-link d-link-primary d-link-hover;
+          }
+        }
+      }
+    }
+  }
+
+  #kc-social-providers {
+    @apply flex flex-col items-center;
+    & > h2 {
+      @apply d-label;
+    }
+
+    .kcFormSocialAccountListGridClass {
+      @apply grid! md:grid-cols-2;
+    }
+
+    .kcFormSocialAccountListClass {
+      @apply flex flex-col md:w-10/12 w-full gap-3 m-3;
+      li:has(a) {
+        @apply grow d-btn d-btn-soft d-btn-secondary;
+
+        a {
+          @apply h-full w-full grid grid-cols-20;
+          i {
+            @apply text-[2em] self-center block;
+          }
+          span {
+            @apply self-center col-start-2 col-span-18;
+          }
+        }
+      }
+    }
+  }
+}

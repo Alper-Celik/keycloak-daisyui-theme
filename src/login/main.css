@@ -1,9 +1,16 @@
 @import "tailwindcss";
+@plugin "@iconify/tailwind4" {
+  prefixes: material-symbols;
+}
 @plugin "daisyui" {
   prefix: "d-";
   themes:
     light --default,
     dark --prefersdark;
+}
+
+.pf-c-alert__icon {
+  @apply iconify material-symbols--error text-4xl;
 }
 
 div:has(.kcFormCardClass) {
@@ -16,12 +23,15 @@ div:has(.kcFormCardClass) {
   background-size: cover;
 }
 .kcLoginClass {
-  @apply h-dvh! w-dvw! not-md:flex not-md:flex-col grid grid-rows-3;
+  @apply h-dvh! w-dvw! not-md:flex not-md:flex-col flex flex-col justify-around;
+  &::after {
+    content: "";
+    @apply md:h-19;
+  }
 }
 
 #kc-header {
-  @apply md:d-card bg-base-300 not-md:w-dvw border-primary not-md:border-b-3 shadow-lg;
-  @apply self-start justify-self-center not-lg:justify-self-start not-lg:self-start md:mt-[5svh];
+  @apply md:d-card bg-base-300 not-md:w-dvw border-primary not-md:border-b-3 shadow-lg w-min self-center;
 
   #kc-header-wrapper {
     @apply d-card-body;
@@ -44,8 +54,17 @@ div:has(.kcFormCardClass) {
   .kcFormHeaderClass {
     @apply d-card-title grid! grid-cols-5 min-h-25 col-end-8;
 
-    #kc-page-title {
-      @apply text-2xl col-start-2 col-span-3 row-start-1 flex justify-center text-center;
+    #kc-page-title,
+    #kc-username {
+      @apply text-2xl col-start-2 col-span-3 row-start-1 flex justify-center text-center items-center;
+
+      .kc-login-tooltip {
+        @apply flex justify-center h-full text-info mt-4 ml-1;
+        i {
+          @apply iconify material-symbols--reopen-window;
+          @apply text-xl;
+        }
+      }
     }
 
     #kc-locale {
@@ -62,15 +81,29 @@ div:has(.kcFormCardClass) {
     }
   }
 }
-/* language dropdown */
 
-/*forms*/
+.kcAlertClass {
+  @apply d-alert d-alert-error;
+}
+
+#kc-content-wrapper .kcAlertClass {
+  @apply w-10/12;
+}
+
+#kc-form:last-child {
+  @apply mb-6;
+}
 
 #kc-form-login {
   @apply flex flex-col gap-5 mt-6 items-center;
 
   .kcFormGroupClass {
     @apply grid grid-rows-1 w-full md:w-8/12;
+
+    .kcInputErrorMessageClass {
+      @apply d-badge  d-badge-outline d-badge-error mt-1.5 text-base;
+    }
+
     .kcInputClass {
       @apply d-input d-input-md self-center w-full;
     }
@@ -115,9 +148,14 @@ div:has(.kcFormCardClass) {
 }
 
 #kc-content-wrapper {
-  @apply flex flex-col h-full;
+  @apply flex flex-col h-full items-center;
+
+  #kc-form {
+    @apply w-full;
+  }
+
   #kc-info {
-    @apply grow flex justify-center;
+    @apply w-full flex justify-center mt-3;
     #kc-info-wrapper {
       @apply bg-base-300 d-card md:rounded-t-none self-center;
       @apply h-full  md:w-full not-md:h-max;

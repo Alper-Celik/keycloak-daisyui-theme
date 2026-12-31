@@ -6,6 +6,7 @@ import DefaultPage from "keycloakify/login/DefaultPage";
 import Template from "keycloakify/login/Template";
 import "./main.css";
 import "./social_logos.css";
+import "./tooltip.css";
 const UserProfileFormFields = lazy(() => import("keycloakify/login/UserProfileFormFields"));
 
 const doMakeUserConfirmPassword = true;
@@ -38,5 +39,5 @@ export default function KcPage(props: { kcContext: KcContext }) {
 }
 
 const classes = {
-  kcLocaleListClass: "d-dropdown-content"
+  kcLocaleListClass: "d-dropdown-content",
 } satisfies { [key in ClassKey]?: string };

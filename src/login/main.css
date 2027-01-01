@@ -225,8 +225,13 @@ div:has(.kcFormCardClass) {
     @apply d-card-title grid! grid-cols-5 min-h-25 col-end-8;
 
     #kc-page-title,
-    #kc-username {
-      @apply text-2xl col-start-2 col-span-3 row-start-1 flex justify-center text-center items-center;
+    #kc-username,
+    .kcContentWrapperClass:has(.kcLabelWrapperClass) {
+      @apply text-2xl col-start-2 col-span-3 row-start-1 flex justify-center text-center items-center flex flex-col;
+
+      :has(.subtitle) {
+        @apply d-label order-2 text-xs self-start;
+      }
 
       .kc-login-tooltip {
         @apply flex justify-center h-full text-info mt-4 ml-1;
@@ -266,7 +271,7 @@ div:has(.kcFormCardClass) {
 }
 
 #kc-form-login,
-.kcFormClass:not(#kc-register-form),
+.kcFormClass:not(#kc-register-form):not(#kc-idp-review-profile-form),
 .form-vertical {
   .kcFormGroupClass {
     @apply grid grid-rows-1 w-full md:w-8/12;
@@ -317,7 +322,8 @@ div:has(.kcFormCardClass) {
   }
 }
 
-.kcFormClass:is(#kc-register-form) {
+.kcFormClass:is(#kc-register-form),
+#kc-idp-review-profile-form {
   @apply gap-0 self-center w-8/12;
   div:has(iframe) {
     @apply w-full!;

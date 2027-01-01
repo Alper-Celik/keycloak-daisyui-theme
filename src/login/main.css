@@ -418,3 +418,16 @@ div:has(.kcFormCardClass) {
 .kcSelectAuthListItemIconClass {
   @apply iconify material-symbols--passkey text-3xl;
 }
+
+#kc-content:has(#kc-try-again) {
+  input,
+  button {
+    @apply w-8/12;
+  }
+  input + form {
+    @apply mt-0;
+  }
+  button {
+    @apply d-btn-error;
+  }
+}

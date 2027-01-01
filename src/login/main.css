@@ -153,6 +153,44 @@ div:has(.kcFormCardClass) {
   }
 }
 
+#kc-select-credential-form {
+  @apply mt-0 mb-5;
+}
+
+.kcSelectAuthListClass {
+  @apply flex flex-col gap-3 md:w-10/12 w-full h-full;
+  & > button {
+    @apply d-btn d-btn-primary flex justify-between gap-8 h-min;
+
+    & > * {
+      @apply flex flex-col items-center;
+    }
+
+    .kcAuthenticatorPasswordClass {
+      @apply iconify material-symbols--password text-5xl;
+    }
+    .kcAuthenticatorWebAuthnPasswordlessClass {
+      @apply iconify material-symbols--passkey text-5xl;
+    }
+    .kcSelectAuthListItemArrowClass i {
+      @apply iconify material-symbols--login text-3xl;
+    }
+
+    .kcSelectAuthListItemFillClass {
+      display: none;
+    }
+    .kcSelectAuthListItemBodyClass {
+      @apply my-5 gap-3;
+      .kcSelectAuthListItemHeadingClass {
+        @apply text-2xl;
+      }
+      .kcSelectAuthListItemDescriptionClass {
+        @apply text-base text-stone-400;
+      }
+    }
+  }
+}
+
 .pficon-warning-triangle-o {
   @apply iconify material-symbols--warning text-2xl;
 }

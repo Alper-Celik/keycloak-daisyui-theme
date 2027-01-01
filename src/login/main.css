@@ -422,12 +422,30 @@ div:has(.kcFormCardClass) {
 #kc-content:has(#kc-try-again) {
   input,
   button {
-    @apply w-8/12;
+    @apply md:w-8/12 w-full mx-5;
   }
   input + form {
     @apply mt-0;
   }
   button {
     @apply d-btn-error;
+  }
+}
+
+#kc-content:has(#logout-sessions) {
+  @apply md:w-8/12 w-full px-5 self-center;
+  form {
+    @apply mt-0;
+  }
+
+  button {
+    @apply d-btn-error w-full;
+  }
+  .checkbox {
+    @apply my-3;
+  }
+
+  .kcAlertClass {
+    @apply w-full;
   }
 }

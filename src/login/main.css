@@ -153,10 +153,6 @@ div:has(.kcFormCardClass) {
   }
 }
 
-#kc-select-credential-form {
-  @apply mt-0 mb-5;
-}
-
 .kcSelectAuthListClass {
   @apply flex flex-col gap-3 md:w-10/12 w-full h-full;
   & > button {
@@ -270,7 +266,8 @@ div:has(.kcFormCardClass) {
 }
 
 #kc-form-login,
-.kcFormClass {
+.kcFormClass,
+.form-vertical {
   @apply flex flex-col gap-5 mt-6 items-center w-full;
 
   .kcFormGroupClass {
@@ -361,26 +358,37 @@ div:has(.kcFormCardClass) {
     & > h2 {
       @apply d-label;
     }
+  }
 
-    .kcFormSocialAccountListGridClass {
-      @apply grid! md:grid-cols-2;
-    }
+  .kcFormSocialAccountListGridClass {
+    @apply grid! md:grid-cols-2;
+  }
 
-    .kcFormSocialAccountListClass {
-      @apply flex flex-col md:w-10/12 w-full gap-3 m-3;
-      li:has(a) {
-        @apply grow d-btn d-btn-soft d-btn-secondary;
+  .kcFormSocialAccountListClass {
+    @apply flex flex-col md:w-10/12 w-full gap-3 m-3;
+    li:has(a),
+    li:has(button) {
+      @apply grow d-btn d-btn-soft d-btn-secondary h-full py-1;
 
-        a {
-          @apply h-full w-full grid grid-cols-20;
-          i {
-            @apply text-[2em] self-center block;
-          }
-          span {
-            @apply self-center col-start-2 col-span-18;
-          }
+      a {
+        @apply h-full w-full grid grid-cols-20;
+        i {
+          @apply text-[2em] self-center block;
+        }
+        span {
+          @apply self-center col-start-2 col-span-18;
         }
       }
     }
+  }
+}
+
+.kcFormCardClass:has(#kc-user-organizations) {
+  @apply grid;
+  & > * {
+    @apply row-start-1 col-start-1 col-span-2;
+  }
+  form {
+    @apply mt-0;
   }
 }

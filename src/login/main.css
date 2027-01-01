@@ -300,8 +300,7 @@ div:has(.kcFormCardClass) {
   }
 }
 #kc-form-login,
-.kcFormClass,
-.form-vertical {
+.kcFormClass {
   @apply flex flex-col gap-5 mt-6 items-center w-full;
 
   .kcFormSettingClass {
@@ -368,7 +367,7 @@ div:has(.kcFormCardClass) {
 }
 
 #authenticateWebAuthnButton {
-  @apply d-btn d-btn-secondary md:w-8/12 not-md:w-full self-center;
+  @apply d-btn d-btn-primary md:w-8/12 not-md:w-full self-center;
 }
 
 .kcButtonClass {

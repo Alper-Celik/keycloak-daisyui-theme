@@ -406,3 +406,15 @@ div:has(.kcFormCardClass) {
 #kc-decline:is(.kcButtonClass) {
   @apply d-btn d-btn-error;
 }
+
+#authenticateWebAuthnButton {
+  @apply w-full;
+}
+
+.kcFormOptionsClass:has(.kcSelectAuthListItemClass) {
+  @apply mb-3;
+}
+
+.kcSelectAuthListItemIconClass {
+  @apply iconify material-symbols--passkey text-3xl;
+}

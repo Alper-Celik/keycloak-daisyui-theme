@@ -6,6 +6,7 @@ import DefaultPage from "keycloakify/login/DefaultPage";
 import Template from "keycloakify/login/Template";
 import "./main.css";
 import "./social_logos.css";
+import "./list.css";
 import "./tooltip.css";
 const UserProfileFormFields = lazy(() => import("keycloakify/login/UserProfileFormFields"));
 

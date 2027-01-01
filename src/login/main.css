@@ -392,3 +392,17 @@ div:has(.kcFormCardClass) {
     @apply mt-0;
   }
 }
+
+#kc-terms-text {
+  @apply px-8 mb-3;
+  span[data-kc-msg="termsText"] {
+    @apply prose prose-p:m-1;
+  }
+}
+
+#kc-terms-text + form {
+  @apply flex flex-col items-stretch w-8/12;
+}
+#kc-decline:is(.kcButtonClass) {
+  @apply d-btn d-btn-error;
+}

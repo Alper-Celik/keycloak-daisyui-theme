@@ -35,6 +35,16 @@
   }
 }
 
+#error {
+  @apply d-alert d-alert-error;
+  a {
+    @apply d-btn d-btn-primary;
+  }
+}
+#code {
+  @apply d-kbd w-min font-mono bg-neutral text-neutral-content;
+}
+
 .instruction {
   @apply m-2;
 }
@@ -79,13 +89,20 @@ div:has(.kcFormCardClass) {
   @apply w-min;
 }
 
-.kcBodyClass {
-  @apply flex! justify-center content-center h-dvh p-0!;
-  background: url("../img/keycloak-bg.png") no-repeat center center fixed;
+:root {
+  --login-bg-url: url(https://bing.biturl.top/?resolution=1920&format=image&image_format=webp&index=0&mkt=en-US);
+}
+
+.kcHtmlClass {
+  @apply min-h-full;
+  background: var(--login-bg-url) no-repeat center center fixed;
   background-size: cover;
 }
+.kcBodyClass {
+  @apply flex! justify-center content-center min-h-dvh p-0! backdrop-blur-sm backdrop-brightness-75;
+}
 .kcLoginClass {
-  @apply h-dvh! w-dvw! not-md:flex not-md:flex-col flex flex-col justify-around;
+  @apply min-h-dvh! w-dvw! not-md:flex not-md:flex-col flex flex-col justify-around;
   &::after {
     content: "";
     @apply md:h-19;
@@ -93,7 +110,7 @@ div:has(.kcFormCardClass) {
 }
 
 #kc-header {
-  @apply md:d-card bg-base-300 not-md:w-dvw border-primary not-md:border-b-3 shadow-lg w-min self-center;
+  @apply md:d-card shadow-xl/50 bg-base-300 not-md:w-dvw border-primary not-md:border-b-3  w-min self-center;
 
   #kc-header-wrapper {
     @apply d-card-body;
@@ -103,13 +120,70 @@ div:has(.kcFormCardClass) {
     }
   }
 }
+#kc-error-message {
+  @apply flex flex-col items-stretch w-8/12;
+  .instruction {
+    @apply prose w-full mb-6 d-alert d-alert-warning text-warning-content;
+    strong {
+      @apply text-error;
+    }
+  }
+  #backToApplication {
+    @apply d-link d-link-info;
+  }
+}
+
+#kc-delete-text {
+  @apply text-lg d-alert d-alert-warning mb-6;
+}
 
 #kc-content {
   @apply not-md:grow not-md:mr-5 not-md:ml-5;
 }
 
+#kc-content-wrapper:has(span[data-kc-msg="frontchannel-logout.message"]) {
+  p {
+    @apply mb-3;
+  }
+  ul {
+    @apply flex w-8/12 justify-center-safe gap-2 flex-wrap;
+    li {
+      @apply d-badge d-badge-info;
+    }
+  }
+}
+
+.pficon-warning-triangle-o {
+  @apply iconify material-symbols--warning text-2xl;
+}
+
+.form-vertical {
+  @apply w-8/12 prose prose-neutral;
+
+  span[data-kc-msg="loggingOutImmediately"] {
+    @apply d-badge d-badge-warning;
+  }
+
+  span[data-kc-msg="errasingData"] {
+    @apply d-badge d-badge-error;
+  }
+
+  .alert-warning {
+    @apply d-alert d-alert-error text-base text-center;
+  }
+
+  .delete-account-text + #kc-form-buttons {
+    input {
+      @apply d-btn d-btn-error w-full;
+    }
+    button {
+      @apply d-btn d-btn-accent w-full ml-0!;
+    }
+  }
+}
+
 .kcFormCardClass {
-  @apply d-card  d-card-xl  d-card-border shadow-md flex bg-base-200;
+  @apply d-card  d-card-xl  d-card-border shadow-xl/40 flex bg-base-200;
   @apply row-start-2 self-center justify-self-center;
   @apply md:w-xl md:h-max not-md:grow w-dvw not-md:rounded-none;
 
@@ -153,7 +227,7 @@ div:has(.kcFormCardClass) {
 }
 
 #kc-form:last-child,
-#kc-content-wrapper:has(> div:last-child:not(#kc-info)) {
+#kc-content-wrapper:has(> :last-child:not(#kc-info)) {
   @apply mb-6;
 }
 

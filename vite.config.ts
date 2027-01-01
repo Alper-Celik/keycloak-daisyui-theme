@@ -9,7 +9,11 @@ export default defineConfig({
         tailwindcss(),
         react(),
         keycloakify({
-            accountThemeImplementation: "none"
+            accountThemeImplementation: "none",
+            environmentVariables: [
+                { name: "ADDITIONAL_CSS", default: "" },
+                { name: "ADDITIONAL_CSS_URL", default: "" }
+            ]
         })
     ]
 });

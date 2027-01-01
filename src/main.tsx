@@ -15,12 +15,26 @@ if (import.meta.env.DEV) {
 }
 */
 
+const kcContext = window.kcContext;
+const additionalCss = kcContext?.properties.ADDITIONAL_CSS;
+const additionalCssUrl = kcContext?.properties.ADDITIONAL_CSS_URL;
+
+if (additionalCssUrl) {
+    const link = document.createElement("link");
+    link.rel = "stylesheet";
+    link.href = additionalCssUrl;
+    document.head.appendChild(link);
+}
+
+if (additionalCss) {
+    const style = document.createElement("style");
+    style.id = "kc-additional-css";
+    style.textContent = additionalCss;
+    document.head.appendChild(style);
+}
+
 createRoot(document.getElementById("root")!).render(
     <StrictMode>
-        {!window.kcContext ? (
-            <h1>No Keycloak Context</h1>
-        ) : (
-            <KcPage kcContext={window.kcContext} />
-        )}
+        {!kcContext ? <h1>No Keycloak Context</h1> : <KcPage kcContext={kcContext} />}
     </StrictMode>
 );

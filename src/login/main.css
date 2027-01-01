@@ -8,6 +8,68 @@
     light --default,
     dark --prefersdark;
 }
+@plugin "@tailwindcss/typography";
+
+#updateProfile {
+  @apply d-btn-info mx-3 mt-6;
+}
+#linkAccount {
+  @apply d-btn-primary mx-3 mt-6;
+}
+
+#confirmOverride {
+  @apply d-btn-primary;
+}
+
+#loginRestartLink {
+  @apply d-link d-link-hover d-link-secondary;
+}
+
+#kc-totp-settings-form {
+  @apply gap-4 mb-6;
+  .kcButtonClass {
+    @apply w-8/12 m-0;
+  }
+  #cancelTOTPBtn {
+    @apply d-btn d-btn-error;
+  }
+}
+
+.instruction {
+  @apply m-2;
+}
+
+#kc-totp-settings,
+.instruction {
+  @apply prose prose-base prose-p:m-0  prose-ul:m-0 prose-img:m-2 w-9/12 self-center;
+
+  #kc-totp-secret-key {
+    @apply d-kbd d-kbd-lg font-mono bg-neutral text-neutral-content mb-2;
+  }
+  li {
+    @apply m-0;
+  }
+  &,
+  ol > li {
+    @apply prose-li:list-decimal;
+  }
+
+  & > li {
+    @apply my-5;
+  }
+
+  br {
+    display: none;
+  }
+
+  a {
+    @apply prose-a:d-link!  d-link-secondary!;
+  }
+
+  #kc-totp-supported-apps {
+    @apply prose-li:list-disc;
+  }
+}
 
 .pf-c-alert__icon {
   @apply iconify material-symbols--error text-4xl;
@@ -90,12 +152,14 @@ div:has(.kcFormCardClass) {
   @apply w-10/12;
 }
 
-#kc-form:last-child {
+#kc-form:last-child,
+#kc-content-wrapper:has(> div:last-child:not(#kc-info)) {
   @apply mb-6;
 }
 
-#kc-form-login {
-  @apply flex flex-col gap-5 mt-6 items-center;
+#kc-form-login,
+.kcFormClass {
+  @apply flex flex-col gap-5 mt-6 items-center w-full;
 
   .kcFormGroupClass {
     @apply grid grid-rows-1 w-full md:w-8/12;
@@ -111,6 +175,12 @@ div:has(.kcFormCardClass) {
     .kcLabelClass {
       @apply d-floating-label;
     }
+    .kcLabelClass + .required {
+      display: none;
+    }
+    .kcLabelClass:has(+ .required) {
+      @apply text-accent flex-row;
+    }
 
     .kcLabelClass span {
       @apply text-lg;
@@ -122,15 +192,14 @@ div:has(.kcFormCardClass) {
     .kcFormOptionsWrapperClass {
       @apply d-link d-link-hover d-link-secondary;
     }
+  }
+  .checkbox {
+    label {
+      @apply d-label;
+    }
 
-    .checkbox {
-      label {
-        @apply d-label;
-      }
-
-      input {
-        @apply d-checkbox d-checkbox-primary d-checkbox-sm;
-      }
+    input {
+      @apply d-checkbox d-checkbox-primary d-checkbox-sm;
     }
   }
 }

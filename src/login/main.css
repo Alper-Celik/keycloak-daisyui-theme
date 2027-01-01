@@ -266,10 +266,8 @@ div:has(.kcFormCardClass) {
 }
 
 #kc-form-login,
-.kcFormClass,
+.kcFormClass:not(#kc-register-form),
 .form-vertical {
-  @apply flex flex-col gap-5 mt-6 items-center w-full;
-
   .kcFormGroupClass {
     @apply grid grid-rows-1 w-full md:w-8/12;
 
@@ -277,13 +275,13 @@ div:has(.kcFormCardClass) {
       @apply d-badge  d-badge-outline d-badge-error mt-1.5 text-base;
     }
 
+    .kcLabelClass {
+      @apply d-floating-label;
+    }
     .kcInputClass {
       @apply d-input d-input-md self-center w-full;
     }
 
-    .kcLabelClass {
-      @apply d-floating-label;
-    }
     .kcLabelClass + .required {
       display: none;
     }
@@ -295,6 +293,12 @@ div:has(.kcFormCardClass) {
       @apply text-lg;
     }
   }
+}
+#kc-form-login,
+.kcFormClass,
+.form-vertical {
+  @apply flex flex-col gap-5 mt-6 items-center w-full;
+
   .kcFormSettingClass {
     @apply flex justify-between;
 
@@ -309,6 +313,50 @@ div:has(.kcFormCardClass) {
 
     input {
       @apply d-checkbox d-checkbox-primary d-checkbox-sm;
+    }
+  }
+}
+
+.kcFormClass:is(#kc-register-form) {
+  @apply gap-0 self-center w-8/12;
+  div:has(iframe) {
+    @apply w-full!;
+  }
+
+  .kcFormGroupClass,
+  .form-group {
+    @apply d-fieldset w-full;
+
+    .kcLabelWrapperClass {
+      @apply d-fieldset-legend pt-0 pb-0;
+    }
+
+    .kcInputWrapperClass input:not([type="checkbox"]) {
+      @apply d-input w-full;
+    }
+
+    .kcInputWrapperClass .kcInputClassCheckbox {
+      @apply flex gap-2;
+      input {
+        @apply d-checkbox;
+      }
+      label {
+        @apply d-fieldset-label;
+      }
+    }
+
+    .kcInputWrapperClass span[data-kc-msg="error-user-attribute-required"],
+    #input-error-email,
+    #input-error-terms-accepted {
+      @apply d-fieldset-label text-error;
+    }
+
+    a {
+      @apply d-link d-link-accent;
+    }
+
+    .kcFormButtonsClass input {
+      @apply d-btn-primary w-full;
     }
   }
 }

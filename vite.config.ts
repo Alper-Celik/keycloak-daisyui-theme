@@ -9,6 +9,7 @@ export default defineConfig({
         tailwindcss(),
         react(),
         keycloakify({
+            themeName: "keycloak-daisyui-theme",
             accountThemeImplementation: "none",
             environmentVariables: [
                 { name: "ADDITIONAL_CSS", default: "" },

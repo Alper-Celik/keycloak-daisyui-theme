@@ -85,6 +85,13 @@
               inherit version;
               src = ./.;
 
+              meta = {
+                description = "Keycloak login theme built with Keycloakify, Tailwind CSS and daisyUI";
+                homepage = "https://github.com/Alper-Celik/keycloak-daisyui-theme";
+                license = pkgs.lib.licenses.mit;
+                platforms = pkgs.lib.platforms.linux;
+              };
+
               nativeBuildInputs = with pkgs; [
                 maven
                 nodejs_26

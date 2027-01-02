@@ -17,80 +17,56 @@
       perSystem =
         { pkgs, ... }:
         let
-          mavenRepo = pkgs.stdenv.mkDerivation {
-            pname = "keycloakify-maven-repo";
-            version = "0.0.0";
+          version = (builtins.fromJSON (builtins.readFile ./package.json)).version;
 
-            dontUnpack = true;
+          pnpmDeps = pkgs.fetchPnpmDeps {
+            pname = "keycloak-daisyui-theme";
+            inherit version;
+            src = ./.;
+            pnpm = pkgs.pnpm_12;
+            fetcherVersion = 5;
+            hash = "sha256-JvHMZULZXvfKUMOdNmiord/rfOiTJyWyoYYmj5wf4Sg=";
+          };
 
-            nativeBuildInputs = [ pkgs.maven ];
+          mavenPrefetchSrc = pkgs.stdenv.mkDerivation {
+            pname = "keycloakify-maven-prefetch-src";
+            inherit version;
+            src = ./.;
 
-            outputHashMode = "recursive";
-            outputHashAlgo = "sha256";
-            outputHash = "sha256-EBydC5VRJg3iiW9/wJRI6WzJaunHqEED+nWpDgcXjKw=";
+            nativeBuildInputs = with pkgs; [
+              bun
+              nodejs_26
+              pnpm_12
+              pnpmConfigHook
+            ];
+
+            inherit pnpmDeps;
 
             buildPhase = ''
               runHook preBuild
-
-              export HOME=$TMPDIR
-              mkdir -p repo src/main/resources/META-INF
-
-              cat > pom.xml <<'EOF'
-              <?xml version="1.0"?>
-              <project xmlns="http://maven.apache.org/POM/4.0.0"
-                       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
-                       xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
-                <modelVersion>4.0.0</modelVersion>
-                <groupId>keycloakify-starter.keycloak.keycloak</groupId>
-                <artifactId>keycloakify-starter-keycloak-theme</artifactId>
-                <version>0.0.0</version>
-                <name>keycloakify-starter-keycloak-theme</name>
-                <packaging>jar</packaging>
-                <properties>
-                  <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-                </properties>
-                <build>
-                  <plugins>
-                    <plugin>
-                      <groupId>org.apache.maven.plugins</groupId>
-                      <artifactId>maven-shade-plugin</artifactId>
-                      <version>3.5.1</version>
-                      <executions>
-                        <execution>
-                          <phase>package</phase>
-                          <goals>
-                            <goal>shade</goal>
-                          </goals>
-                        </execution>
-                      </executions>
-                    </plugin>
-                  </plugins>
-                </build>
-                <dependencies>
-                  <dependency>
-                    <groupId>dev.jcputney</groupId>
-                    <artifactId>keycloak-theme-additional-info-extension</artifactId>
-                    <version>1.1.5</version>
-                  </dependency>
-                </dependencies>
-              </project>
-              EOF
-
-              echo '{}' > src/main/resources/META-INF/keycloak-themes.json
-
-              mvn -B -ntp -Dmaven.repo.local="$PWD/repo" clean install
-
-              rm -rf repo/.locks repo/.meta repo/keycloakify-starter
-
+              mkdir -p prefetch
+              bun nix/generate-maven-prefetch.ts "$PWD/prefetch"
               runHook postBuild
             '';
 
             installPhase = ''
               runHook preInstall
-              cp -r repo $out
+              cp -r prefetch "$out"
               runHook postInstall
             '';
+
+            dontFixup = true;
           };
+
+          mavenDeps =
+            (pkgs.maven.buildMavenPackage {
+              pname = "keycloakify-maven-deps";
+              inherit version;
+              src = mavenPrefetchSrc;
+              mvnHash = "sha256-8i/1gKtLiCSmQPSOQmf/vtnBrhkIcpG4N1kG5AbX4po=";
+              buildOffline = true;
+              doCheck = false;
+            }).fetchedMavenDeps;
         in
         {
           devShells.default = pkgs.mkShell {
@@ -101,53 +77,51 @@
             ];
           };
 
-          packages.default = pkgs.stdenv.mkDerivation (finalAttrs: {
-            pname = "keycloak-daisyui-theme";
-            version = (builtins.fromJSON (builtins.readFile ./package.json)).version;
+          packages = rec {
+            default = keycloak-daisyui-theme;
 
-            src = ./.;
+            keycloak-daisyui-theme = pkgs.stdenv.mkDerivation {
+              pname = "keycloak-daisyui-theme";
+              inherit version;
+              src = ./.;
 
-            nativeBuildInputs = with pkgs; [
-              maven
-              nodejs_26
-              pnpm_12
-              pnpmConfigHook
-            ];
+              nativeBuildInputs = with pkgs; [
+                maven
+                nodejs_26
+                pnpm_12
+                pnpmConfigHook
+              ];
 
-            pnpmDeps = pkgs.fetchPnpmDeps {
-              inherit (finalAttrs) pname version src;
-              pnpm = pkgs.pnpm_12;
-              fetcherVersion = 5;
-              hash = "sha256-JvHMZULZXvfKUMOdNmiord/rfOiTJyWyoYYmj5wf4Sg=";
+              inherit pnpmDeps;
+
+              buildPhase = ''
+                runHook preBuild
+
+                export HOME=$TMPDIR
+                export XDG_CACHE_HOME=$TMPDIR/.cache
+                mkdir -p "$XDG_CACHE_HOME/keycloakify" "$HOME/.m2"
+                cp -r ${mavenDeps}/.m2 "$XDG_CACHE_HOME/keycloakify/.m2"
+                chmod -R u+w "$XDG_CACHE_HOME/keycloakify/.m2"
+
+                cat > "$HOME/.m2/settings.xml" <<'EOF'
+                <settings>
+                  <offline>true</offline>
+                </settings>
+                EOF
+
+                pnpm build-keycloak-theme
+
+                runHook postBuild
+              '';
+
+              installPhase = ''
+                runHook preInstall
+                mkdir -p $out
+                cp dist_keycloak/keycloak-theme-*.jar $out/
+                runHook postInstall
+              '';
             };
-
-            buildPhase = ''
-              runHook preBuild
-
-              export HOME=$TMPDIR
-              export XDG_CACHE_HOME=$TMPDIR/.cache
-              mkdir -p "$XDG_CACHE_HOME/keycloakify" "$HOME/.m2"
-              cp -r ${mavenRepo} "$XDG_CACHE_HOME/keycloakify/.m2"
-              chmod -R u+w "$XDG_CACHE_HOME/keycloakify/.m2"
-
-              cat > "$HOME/.m2/settings.xml" <<'EOF'
-              <settings>
-                <offline>true</offline>
-              </settings>
-              EOF
-
-              pnpm build-keycloak-theme
-
-              runHook postBuild
-            '';
-
-            installPhase = ''
-              runHook preInstall
-              mkdir -p $out
-              cp dist_keycloak/keycloak-theme-*.jar $out/
-              runHook postInstall
-            '';
-          });
+          };
         };
     };
 }
